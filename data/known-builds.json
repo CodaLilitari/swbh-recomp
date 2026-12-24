@@ -1,0 +1,11 @@
+{
+  "18aa7977179d87c7f832037c5f8f9ef1d9f0445b33d41c59d777fdc41ad25d18": {
+    "name": "steam-2024-10-10",
+    "file": "TangoPC.exe",
+    "size": 14736896,
+    "where": "Steam, app 2419090, installed December 2026",
+    "pe_timestamp": "2024-10-10 12:30:39 UTC",
+    "image_base": "0x140000000",
+    "entry_point": "0x140008E18"
+  }
+}

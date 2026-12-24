@@ -1,0 +1,16 @@
+# Never commit the game. Point the tools at your own copy instead.
+*.[eE][xX][eE]
+*.[dD][lL][lL]
+*.[pP][dD][bB]
+*.[bB][uU][nN][yY]
+*.[bB][kK]2
+*.[dD][dD][sS]
+*.[bB][iI][nN]
+*.[iI][sS][oO]
+*.[zZ][iI][pP]
+
+# Everything the tools write, the lifted C above all.
+/build/
+__pycache__/
+*.pyc
+.pytest_cache/

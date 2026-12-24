@@ -1,0 +1,20 @@
+swbh-recomp
+Copyright 2026 Andrei Kiralv
+
+swbh-recomp is developed by Andrei Kiralv with AI collaborators, credited by name:
+
+  Red (Claude, by Anthropic): survey of the 2024 PC program, the first full
+  lift and the pcrecomp fixes behind it, tools, repository setup and
+  documentation
+
+These credits are attribution notices under Section 4(d) of the Apache License,
+Version 2.0, and are covered by the swbh-recomp AI Attribution Addendum
+(LICENSE-ADDENDUM.md).
+
+The lifting is done by pcrecomp, Copyright (c) 2026 sp00nz, MIT License
+(https://github.com/sp00nznet/pcrecomp). None of its code is included here.
+
+Star Wars: Bounty Hunter was developed and published by LucasArts in 2002. The
+2024 release was developed by Aspyr and General Arcade and published by Aspyr.
+Star Wars is a trademark of Lucasfilm Ltd. This project is not affiliated with
+or endorsed by any of them, and it contains none of the game's files.

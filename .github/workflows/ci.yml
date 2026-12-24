@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt pytest
+      - run: python -m pytest -q tests
+      - name: Get the toolkit data/toolkit.json names
+        run: |
+          python - <<'PY' > "$RUNNER_TEMP/toolkit"
+          import json
+          t = json.load(open('data/toolkit.json'))
+          print(t['repo'], t['branch'], t['commit'])
+          PY
+          read -r repo branch commit < "$RUNNER_TEMP/toolkit"
+          git clone --branch "$branch" "$repo" "$RUNNER_TEMP/pcrecomp"
+          git -C "$RUNNER_TEMP/pcrecomp" checkout --detach "$commit"
+      - name: The toolkit's own tests for this kind of exe
+        run: |
+          python "$RUNNER_TEMP/pcrecomp/tools/disasm/disasm64.py" --selftest
+          python "$RUNNER_TEMP/pcrecomp/tools/disasm/test_disasm64_ilt.py"
+      - name: No game files or lifted code
+        run: python "$RUNNER_TEMP/pcrecomp/tools/audit_repo.py" .
