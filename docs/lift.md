@@ -1,5 +1,9 @@
 # The lift
 
+This page records the original 24 December baseline. For the subsequent
+Windows host, exception handling and local lift counts, see the
+[current handoff](handoff.md).
+
 `tools/lift_game.py` finds the functions of `TangoPC.exe` and translates each to
 C. `data/baseline.json` holds the counts, and `--check` compares a run with them.
 

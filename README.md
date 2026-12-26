@@ -5,8 +5,16 @@ A static recompilation of **Star Wars: Bounty Hunter** (LucasArts, 2002; the
 the game's own program, translated to C, so that it can be built, read, changed
 and compared against.
 
-**Not playable yet.** The whole program lifts to C. Nobody has compiled that C
-or run it.
+**Windows checkpoint, 26 December 2026.** Win29 reached Chapter 1's Pit
+Fight Arena with Steam running in the background. The translated game
+rendered the fight, the tutorial and the HUD. The Borhek attacked, Jango
+lost health, and pause and resume worked. The game ran very slowly.
+Walking, jumping and firing on command remain unconfirmed. Testing is
+paused. See the [handoff](docs/handoff.md) for evidence and limits.
+
+The Windows host uses a 44,977-entry translation and the
+[companion PCRecomp checkpoint](https://github.com/CodaLilitari/pcrecomp/commit/be3d03d5a9b5fddbcbab9bd8744616e1087ca1cf).
+The original lift below retains its own toolkit pin.
 
 | 24 December 2026, Steam build of 10 October 2024 | |
 | --- | ---: |
@@ -28,11 +36,29 @@ against.
 
 ## Bring your own copy
 
-You need the game: *STAR WARS: Bounty Hunter* on Steam. This repository holds
+The measured game baseline uses the Steam edition. Testing another edition
+requires its own executable and matching files. This repository holds
 tools, notes and counts. It never holds the game's files, or the C the tools
 make out of them, which is the game's code in another form.
 
-## Try it
+## Test the host without Steam
+
+With the local PCRecomp changes, Python, Capstone and a Visual Studio x64
+developer prompt, run the following from this checkout. Choose a scratch
+directory outside all Git repositories.
+
+```bat
+python -B tools\check_host.py --pcrecomp ..\pcrecomp --out ..\scratch
+python -B tools\check_standalone.py --pcrecomp ..\pcrecomp --out ..\scratch
+```
+
+The [Windows checks](host/README.md) build small original programs and
+compare their native results to runs of the translations. They never start
+the game. The second command uses CMake and Ninja to exercise the standalone
+build from source to a Windows message loop. It also checks that a mismatched
+input cannot be used. Existing platform requirements remain intact.
+
+## Reproduce the original lift
 
 Python 3.10 or newer, and Git:
 
@@ -41,12 +67,14 @@ git clone https://github.com/CodaLilitari/swbh-recomp
 git clone --branch x64-incremental https://github.com/CodaLilitari/pcrecomp
 cd swbh-recomp
 python -m pip install -r requirements.txt
-python tools/lift_game.py --exe "<game folder>/TangoPC.exe" --pcrecomp ../pcrecomp --check
-python tools/code_map.py --exe "<game folder>/TangoPC.exe" --pcrecomp ../pcrecomp
+python tools/lift_game.py --exe "<game folder>/TangoPC.exe" --pcrecomp ../pcrecomp --out ../scratch/baseline --check
+python tools/code_map.py --exe "<game folder>/TangoPC.exe" --pcrecomp ../pcrecomp --out ../scratch/baseline
 ```
 
-The first command takes about a minute and writes 162 MB of C to `build/`. It
-ends with `baseline: matches` when your result is the same as ours.
+Use a fresh, empty output directory outside Git. The lift writes about
+162 MB of C and a receipt that ties the catalog to the input executable.
+The original baseline corresponds to the
+toolkit commit in `data/toolkit.json`. The working toolkit has since changed.
 
 ## Documents
 
@@ -59,6 +87,8 @@ ends with `baseline: matches` when your result is the same as ours.
 
 - **Andrei Kiralv**: the project and its direction
 - **Red** (Claude, by Anthropic): the first survey and lift, the pcrecomp fixes behind them, these tools and notes
+- **Muse Code** (Meta) extended the toolkit and runtime, built the Windows host and bridge, and tested through the win09 handoff.
+- **Coda** (Codex, by OpenAI) ran Windows tests, extended the host, isolated the test profile and added regression coverage with Codex assistance.
 - **[sp00nznet](https://github.com/sp00nznet)**: pcrecomp, which does the lifting
 
 Licensed under the [Apache License 2.0](LICENSE) with an

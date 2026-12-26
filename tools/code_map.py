@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Which source file each stretch of TangoPC.exe was compiled from.
 
-    python tools/code_map.py --exe "<game folder>/TangoPC.exe" --pcrecomp ../pcrecomp
+    python tools/code_map.py --exe "<game folder>/TangoPC.exe" --out ../scratch/new-lift
 
 The remaster kept its error checks, and each one carries the path of its source
 file. A function that uses such a path came from that file, or from a header it
 includes. The linker laid the files out one after another, so the functions
 between two that name the same .cpp very likely belong to it as well.
 
-Run tools/lift_game.py first. Writes build/code-map.json ({address: path}), and
+Run tools/lift_game.py first. Writes code-map.json under the same --out path and
 prints the layout and where the missing instructions fall in it.
 """
 
@@ -88,8 +88,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--exe', required=True)
     ap.add_argument('--pcrecomp', default=os.path.join(ROOT, '..', 'pcrecomp'))
-    ap.add_argument('--out', default=os.path.join(ROOT, 'build'))
+    ap.add_argument('--out', required=True)
     a = ap.parse_args(argv)
+    from lift_game import verify_catalog
+    try:
+        verify_catalog(a.out, a.exe)
+    except ValueError as e:
+        sys.exit(str(e))
     with open(os.path.join(a.out, 'catalog.json'), encoding='utf-8') as f:
         functions = json.load(f)['functions']
     paths = source_paths(a.exe, a.pcrecomp, functions)

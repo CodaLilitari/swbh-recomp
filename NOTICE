@@ -7,6 +7,13 @@ swbh-recomp is developed by Andrei Kiralv with AI collaborators, credited by nam
   lift and the pcrecomp fixes behind it, tools, repository setup and
   documentation
 
+  Muse Code (Meta) contributed the subsequent toolkit and runtime work,
+  Windows host, native bridge, compilation and tests through win09.
+
+  Coda (Codex, by OpenAI) ran Windows verification and contributed host
+  fixes, isolated test profiles, synthetic tests with Codex assistance
+  and the local handoff.
+
 These credits are attribution notices under Section 4(d) of the Apache License,
 Version 2.0, and are covered by the swbh-recomp AI Attribution Addendum
 (LICENSE-ADDENDUM.md).
