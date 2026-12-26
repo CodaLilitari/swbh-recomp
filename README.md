@@ -5,16 +5,29 @@ A static recompilation of **Star Wars: Bounty Hunter** (LucasArts, 2002; the
 the game's own program, translated to C, so that it can be built, read, changed
 and compared against.
 
-**Windows checkpoint, 26 December 2026.** Win29 reached Chapter 1's Pit
-Fight Arena with Steam running in the background. The translated game
-rendered the fight, the tutorial and the HUD. The Borhek attacked, Jango
-lost health, and pause and resume worked. The game ran very slowly.
-Walking, jumping and firing on command remain unconfirmed. Testing is
-paused. See the [handoff](docs/handoff.md) for evidence and limits.
+## Chapter 1 on Windows
 
-The Windows host uses a 44,977-entry translation and the
-[companion PCRecomp checkpoint](https://github.com/CodaLilitari/pcrecomp/commit/be3d03d5a9b5fddbcbab9bd8744616e1087ca1cf).
-The original lift below retains its own toolkit pin.
+[![Jango faces the Borhek in the Pit Fight Arena with the Fire and Lock On tutorial visible](docs/screenshots/swbh-win29-arena.jpg)](docs/screenshots/swbh-win29-arena.jpg)
+
+*Pit Fight Arena in the recompiled Windows host. All three screenshots
+come from the same 1280 × 720 run on 26 December 2026.*
+
+| Main menu | Mission objectives |
+| :---: | :---: |
+| [![Play Game selected in the translated main menu](docs/screenshots/swbh-win29-menu.jpg)](docs/screenshots/swbh-win29-menu.jpg) | [![The pause menu shows Defeat the Borhek and Resume Game](docs/screenshots/swbh-win29-pause.jpg)](docs/screenshots/swbh-win29-pause.jpg) |
+
+**Win29** reached the arena with Steam running in the background. The
+Borhek knocked Jango down and his health dropped. Pausing brought up the
+mission objectives, and Resume Game returned to the fight.
+
+The game ran very slowly. Walking, jumping, firing and locking on remain
+unconfirmed. Testing is paused. The [handoff](docs/handoff.md) records
+what we observed and the remaining questions.
+
+The Windows host uses a 44,977-entry translation built with
+[PCRecomp be3d03d](https://github.com/CodaLilitari/pcrecomp/commit/be3d03d5a9b5fddbcbab9bd8744616e1087ca1cf).
+
+## Original lift
 
 | 24 December 2026, Steam build of 10 October 2024 | |
 | --- | ---: |
@@ -38,14 +51,14 @@ against.
 
 The measured game baseline uses the Steam edition. Testing another edition
 requires its own executable and matching files. This repository holds
-tools, notes and counts. It never holds the game's files, or the C the tools
+tools, host source, documentation and screenshots. It never holds the game's files, or the C the tools
 make out of them, which is the game's code in another form.
 
 ## Test the host without Steam
 
-With the local PCRecomp changes, Python, Capstone and a Visual Studio x64
-developer prompt, run the following from this checkout. Choose a scratch
-directory outside all Git repositories.
+Use the [Win29 toolkit revision](https://github.com/CodaLilitari/pcrecomp/commit/be3d03d5a9b5fddbcbab9bd8744616e1087ca1cf)
+with Python and Capstone. From a Visual Studio x64 developer prompt in
+this checkout, choose a scratch directory outside all Git repositories.
 
 ```bat
 python -B tools\check_host.py --pcrecomp ..\pcrecomp --out ..\scratch
@@ -65,6 +78,7 @@ Python 3.10 or newer, and Git:
 ```sh
 git clone https://github.com/CodaLilitari/swbh-recomp
 git clone --branch x64-incremental https://github.com/CodaLilitari/pcrecomp
+git -C pcrecomp checkout --detach ec6fec35cc36b411e1401bf9fc3c032a495a6694
 cd swbh-recomp
 python -m pip install -r requirements.txt
 python tools/lift_game.py --exe "<game folder>/TangoPC.exe" --pcrecomp ../pcrecomp --out ../scratch/baseline --check
