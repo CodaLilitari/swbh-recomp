@@ -1,0 +1,36 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Star Wars: Bounty Hunter",
+  "wikidata": "Q55219",
+  "system": "PC (Windows)",
+  "type": "recomp",
+  "original": {
+    "revision": "Steam, 2024-10-10",
+    "serial": "2419090",
+    "sha1": "f61e7778bfddceaeeb1836238f3c820bf74d53f1"
+  },
+  "project": "swbh-recomp",
+  "status": "in-progress",
+  "targets": [
+    "Windows"
+  ],
+  "toolchain": "PCRecomp",
+  "approach": "Static recompilation of the 2024 Windows x64 executable to C with a native Windows host.",
+  "maintainers": [
+    {
+      "name": "Andrei Kiralv",
+      "link": "https://github.com/CodaLilitari"
+    }
+  ],
+  "links": [
+    {
+      "label": "Development notes",
+      "url": "https://github.com/CodaLilitari/swbh-recomp/blob/main/docs/handoff.md"
+    },
+    {
+      "label": "PCRecomp toolkit",
+      "url": "https://github.com/CodaLilitari/pcrecomp/tree/x64-incremental"
+    }
+  ],
+  "notes": "The checksum identifies TangoPC.exe. The Windows host uses the owner's Steam installation with Steam running. Win29 reached the Pit Fight Arena in Chapter 1. Enemy attacks, health loss, pause and resume worked. The game ran very slowly. Movement and firing remain unconfirmed. Testing is paused."
+}
